@@ -1,26 +1,128 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --text-xsmall: 0.75rem;
+  --text-small: 0.875rem;
+  --text-base: 1rem;
+  --text-medium: 1.125rem;
+  --text-large: 1.25rem;
+  --text-xlarge: 1.5rem;
+  --text-xxlarge: 2rem;
+  --text-xxxlarge: 3rem;
+
+  /* dark mode */
+
+  --color-drk-bg-dark: hsl(0, 0%, 0%);
+  --color-drk-bg: hsl(0, 0%, 6%);
+  --color-drk-bg-light: hsl(0, 0%, 10%);
+
+  --color-drk-text: hsl(0, 0%, 95%);
+  --color-drk-text-muted: hsl(0, 0%, 70%);
+
+  /* light mode */
+
+  --color-bg-light: hsl(0, 0%, 100%);
+  --color-bg: hsl(0, 0%, 94%);
+  --color-bg-dark: hsl(0, 0%, 87%);
+
+  --color-text: hsl(0, 0%, 5%);
+  --color-text-muted: hsl(0, 0%, 30%);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.muted {
+  @apply text-text-muted dark:text-drk-text-muted;
+}
+.text-normal {
+  @apply text-text dark:text-drk-text;
+}
+.embla__dots {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-start;
+  align-items: center;
+  order: 1;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.embla__dot {
+  @apply dark:bg-bg-light bg-drk-bg-light;
+
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: 0 0.5rem;
+  border-radius: 0.375rem;
+  background-color: hsl(0, 0%, 70%);
+
+  justify-content: flex-start;
+  align-items: flex-start;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.embla__dot:after {
+  content: none;
+}
+
+.embla__dot--selected {
+  transition: background-color 0.3s ease;
+  @apply !bg-drk-bg dark:!bg-bg;
+}
+
+.embla__dot--selected:after {
+  box-shadow: inset 0 0 0 0.2rem hsl(210, 80%, 50%); /* Blue Outline */
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.embla__dot:not(.is-selected):hover,
+.embla__dot:not(.is-selected):focus {
+  outline: none;
+  transition: background-color 0.2s ease;
+}
+
+.icon-btn {
+  @apply relative aspect-square w-[42px] h-[42px] rounded-[10px] block shrink-0 flex items-center justify-center;
+
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 5px rgba(255, 255, 255, 0.1),
+    inset 0 0 0 0.5px rgba(0, 0, 0, 0.1);
+}
+
+.edit-icon-btn {
+  background: linear-gradient(0deg, #ae91ca 0%, #592a85 60%, #180728 100%);
+}
+
+.image-icon-btn {
+  background: linear-gradient(0deg, #d0e3f1 0%, #294962 100%);
+}
+
+.pen-icon-btn {
+  background: linear-gradient(
+    0deg,
+    rgb(206, 246, 255) 0%,
+    oklch(0.7972 0.1583 221.31) 35%,
+    oklch(0.6575 0.1796 237.869) 100%
+  );
+}
+
+.wand-icon-btn {
+  background: linear-gradient(0deg, #888888 0%, #000000 100%);
+}
+
+.mic-icon-btn {
+  background: linear-gradient(0deg, #bbca91 0%, #3c878f 60%, #07280f 100%);
+}
+
+.motion-icon-btn {
+  background-color: #1b1c1d;
+
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+}
+.train-icon-btn {
+  background-color: #e4e6e7;
+
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+}
+
+.camera-icon-btn {
+  background-color: oklch(79.55% 0.1875 75.3501);
 }
